@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lison Design — Design para pequenos negócios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E8000A;
+  --red-dark: #b80008;
+  --black: #0a0a0a;
+  --black-2: #111111;
+  --black-3: #181818;
+  --white: #f5f5f5;
+  --gray: #888;
+  --gray-light: #ccc;
+  --green: #25D366;
+  --border: rgba(255,255,255,0.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+::selection { background: var(--red); color: #fff; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ── UTILS ── */
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 100px 0; }
+.section-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--red); margin-bottom: 20px;
+}
+.red { color: var(--red); }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-up { transition-delay: 0s; }
+.d1 { transition-delay: .1s; }
+.d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 40px;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: padding .3s;
+}
+nav.scrolled { padding: 12px 40px; }
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px; letter-spacing: 3px;
+  color: var(--white);
+}
+.nav-logo span { color: var(--red); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  background: var(--red); color: #fff;
+  padding: 10px 22px; border-radius: 6px;
+  transition: background .2s, transform .2s;
+}
+.nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+.nav-cta svg { width: 14px; height: 14px; fill: #fff; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 140px 24px 100px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 80%, rgba(232,0,10,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(232,0,10,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 2; max-width: 780px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--red); border: 1px solid rgba(232,0,10,0.3);
+  padding: 7px 16px; border-radius: 4px; margin-bottom: 32px;
+  opacity: 0; animation: fadeUp .7s ease .1s forwards;
+}
+.hero-badge::before {
+  content: ''; width: 6px; height: 6px; background: var(--red);
+  border-radius: 50%; animation: blink 1.5s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.2} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 9vw, 104px);
+  line-height: .95; letter-spacing: 2px;
+  margin-bottom: 24px;
+  opacity: 0; animation: fadeUp .8s ease .3s forwards;
+}
+.hero-title em {
+  font-style: normal; color: var(--red);
+  display: block;
+}
+
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--gray-light);
+  line-height: 1.6; margin-bottom: 48px;
+  max-width: 540px;
+  opacity: 0; animation: fadeUp .8s ease .5s forwards;
+}
+
+.hero-btns {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  opacity: 0; animation: fadeUp .8s ease .7s forwards;
+}
+.btn-main {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  background: var(--red); color: #fff;
+  padding: 16px 36px; border-radius: 6px;
+  transition: background .2s, transform .2s;
+  position: relative; overflow: hidden;
+}
+.btn-main::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+  transform: translateX(-100%); transition: transform .5s;
+}
+.btn-main:hover { background: var(--red-dark); transform: translateY(-2px); }
+.btn-main:hover::after { transform: translateX(100%); }
+.btn-main svg { width: 16px; height: 16px; fill: #fff; flex-shrink: 0; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  background: transparent; color: var(--white);
+  padding: 16px 36px; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: border-color .2s, transform .2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.5); transform: translateY(-2px); }
+
+/* ── PROBLEMA ── */
+#problema {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.prob-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.prob-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1; letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+.prob-body {
+  font-size: 16px; color: var(--gray-light);
+  line-height: 1.7; margin-bottom: 0;
+}
+.prob-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.prob-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px; border-radius: 8px;
+  background: var(--black-2);
+  border: 1px solid var(--border);
+}
+.prob-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: rgba(232,0,10,0.1); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.prob-icon svg { width: 20px; height: 20px; stroke: var(--red); fill: none; stroke-width: 2; }
+.prob-item-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.prob-item-text { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+/* ── SERVIÇOS ── */
+#servicos { background: var(--black-2); }
+.services-header { text-align: center; margin-bottom: 60px; }
+.services-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  letter-spacing: 2px; margin-bottom: 14px;
+}
+.services-sub { font-size: 16px; color: var(--gray); max-width: 440px; margin: 0 auto; }
+.services-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.service-card {
+  background: var(--black-3);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 28px 22px;
+  transition: border-color .3s, transform .3s;
+}
+.service-card:hover { border-color: rgba(232,0,10,0.4); transform: translateY(-4px); }
+.service-card-icon {
+  width: 44px; height: 44px;
+  background: rgba(232,0,10,0.1); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.service-card-icon svg { width: 22px; height: 22px; stroke: var(--red); fill: none; stroke-width: 1.8; }
+.service-card-name { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.service-card-desc { font-size: 13px; color: var(--gray); line-height: 1.55; }
+
+/* ── PLANOS ── */
+#planos { background: var(--black); }
+.plans-header { text-align: center; margin-bottom: 16px; }
+.plans-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  letter-spacing: 2px; margin-bottom: 14px;
+}
+.plans-sub { font-size: 16px; color: var(--gray); margin-bottom: 48px; }
+
+/* tabs */
+.tabs-wrap { display: flex; gap: 12px; margin-bottom: 48px; justify-content: center; }
+.tab-btn {
+  font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 10px 28px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: transparent; color: var(--gray);
+  transition: all .2s;
+}
+.tab-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+.tab-content { display: none; }
+.tab-content.active { display: grid; }
+
+#tab-artes { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+#tab-polaroids { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.plan-card {
+  background: var(--black-2);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 32px 26px;
+  position: relative;
+  transition: border-color .3s, transform .3s;
+}
+.plan-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.14); }
+.plan-card.featured {
+  border-color: var(--red);
+  background: linear-gradient(160deg, rgba(232,0,10,0.05) 0%, var(--black-2) 100%);
+}
+.plan-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  background: var(--red); color: #fff; padding: 5px 16px; border-radius: 20px;
+  white-space: nowrap;
+}
+.plan-name { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 12px; }
+.plan-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px; letter-spacing: 1px; line-height: 1;
+  color: var(--white); margin-bottom: 6px;
+}
+.plan-price sup { font-size: 22px; vertical-align: super; }
+.plan-note { font-size: 12px; color: var(--gray); margin-bottom: 24px; }
+.plan-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
+.plan-items { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.plan-items li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--gray-light); line-height: 1.4;
+}
+.plan-items li::before {
+  content: ''; width: 16px; height: 16px; flex-shrink: 0;
+  background: rgba(232,0,10,0.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolyline points='3,8 6.5,11.5 13,5' stroke='%23E8000A' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat;
+  border-radius: 50%; margin-top: 1px;
+}
+.plan-cta {
+  display: block; width: 100%; text-align: center;
+  font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 14px; border-radius: 6px; cursor: pointer;
+  transition: all .2s;
+}
+.plan-cta-main { background: var(--red); color: #fff; border: none; }
+.plan-cta-main:hover { background: var(--red-dark); transform: translateY(-1px); }
+.plan-cta-outline {
+  background: transparent; color: var(--white);
+  border: 1px solid var(--border);
+}
+.plan-cta-outline:hover { border-color: rgba(255,255,255,.3); transform: translateY(-1px); }
+
+.physical-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  background: rgba(255,200,0,0.1); color: #d4aa00;
+  border: 1px solid rgba(255,200,0,0.2);
+  padding: 4px 10px; border-radius: 4px; margin-bottom: 16px;
+}
+.physical-tag svg { width: 12px; height: 12px; stroke: #d4aa00; fill: none; stroke-width: 2; }
+
+/* ── COMO FUNCIONA ── */
+#como-funciona { background: var(--black-2); }
+.steps-header { text-align: center; margin-bottom: 60px; }
+.steps-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  letter-spacing: 2px; margin-bottom: 14px;
+}
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.step {
+  background: var(--black-3);
+  padding: 36px 28px;
+  position: relative;
+}
+.step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px; line-height: 1; letter-spacing: 2px;
+  color: rgba(232,0,10,0.12); margin-bottom: 16px;
+}
+.step-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.step-body { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* ── DEPOIMENTOS ── */
+#depoimentos { background: var(--black); }
+.dep-header { text-align: center; margin-bottom: 60px; }
+.dep-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  letter-spacing: 2px; margin-bottom: 14px;
+}
+.dep-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.dep-card {
+  background: var(--black-2);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 28px;
+}
+.dep-stars { display: flex; gap: 4px; margin-bottom: 18px; }
+.dep-star {
+  width: 16px; height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='8,1.5 10,6 15,6.5 11.5,10 12.5,15 8,12.5 3.5,15 4.5,10 1,6.5 6,6' fill='%23E8000A'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.dep-text { font-size: 15px; color: var(--gray-light); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+.dep-author { display: flex; align-items: center; gap: 14px; }
+.dep-avatar {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(232,0,10,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; color: var(--red);
+}
+.dep-name { font-size: 14px; font-weight: 700; }
+.dep-role { font-size: 12px; color: var(--gray); }
+
+/* ── CTA FINAL ── */
+#cta-final {
+  padding: 120px 0;
+  text-align: center;
+  background: var(--black-2);
+  position: relative; overflow: hidden;
+}
+#cta-final::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(232,0,10,0.1) 0%, transparent 65%);
+}
+.cta-inner { position: relative; z-index: 2; }
+.cta-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: .95; letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.cta-sub {
+  font-size: 17px; color: var(--gray-light);
+  max-width: 480px; margin: 0 auto 48px; line-height: 1.6;
+}
+.cta-note { font-size: 13px; color: var(--gray); margin-top: 20px; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 36px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--border);
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 3px;
+}
+.footer-logo span { color: var(--red); }
+.footer-copy { font-size: 12px; color: var(--gray); }
+
+/* ── WA FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 50;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  transition: transform .2s;
+}
+.wa-float:hover { transform: scale(1.08); }
+.wa-float svg { width: 28px; height: 28px; fill: #fff; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--black-2);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px; padding: 40px;
+  width: 100%; max-width: 460px;
+  position: relative;
+  transform: translateY(20px); transition: transform .25s;
+}
+.modal-overlay.active .modal-box { transform: none; }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: none; border: none; color: var(--gray);
+  font-size: 18px; cursor: pointer; padding: 4px 8px;
+  transition: color .2s;
+}
+.modal-close:hover { color: var(--white); }
+.modal-eyebrow { display: block; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+.modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 2px; margin-bottom: 6px; }
+.modal-selected { font-size: 14px; color: var(--gray); margin-bottom: 28px; }
+.modal-field { margin-bottom: 18px; }
+.modal-field label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-light); margin-bottom: 8px; }
+.modal-field input,
+.modal-field textarea {
+  width: 100%; background: var(--black-3);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px; padding: 12px 16px;
+  color: var(--white); font-family: inherit; font-size: 14px;
+  transition: border-color .2s; outline: none;
+}
+.modal-field input:focus,
+.modal-field textarea:focus { border-color: rgba(232,0,10,0.5); }
+.modal-field textarea { min-height: 90px; resize: vertical; }
+.modal-send {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 15px;
+  font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  background: var(--red); color: #fff;
+  border: none; border-radius: 6px; cursor: pointer;
+  transition: background .2s;
+}
+.modal-send:hover { background: var(--red-dark); }
+.modal-send svg { width: 16px; height: 16px; fill: #fff; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 14px 20px; }
+  .prob-inner { grid-template-columns: 1fr; gap: 40px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  #tab-artes, #tab-polaroids { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .dep-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  nav { padding: 12px 16px; }
+  .section { padding: 70px 0; }
+  #hero { padding: 120px 20px 80px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 10px; text-align: center; }
+  .hero-btns { flex-direction: column; }
+  .btn-main, .btn-ghost { justify-content: center; }
+  .tabs-wrap { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">LISON<span>.</span>DESIGN</div>
+  <a class="nav-cta" href="https://wa.me/559285779385?text=Oi%2C+quero+saber+mais+sobre+os+servi%C3%A7os" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner container">
+    <div class="hero-badge">Design para pequenos negócios</div>
+    <h1 class="hero-title">
+      Seu negócio precisa<br>parecer profissional
+      <em>para vender mais.</em>
+    </h1>
+    <p class="hero-sub">Eu crio artes simples, diretas e prontas para atrair mais clientes. Sem enrolação, sem prazo longo.</p>
+    <div class="hero-btns">
+      <a class="btn-main" href="https://wa.me/559285779385?text=Oi%2C+quero+falar+sobre+design" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a class="btn-ghost" href="#planos">Ver planos</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="container">
+    <div class="prob-inner">
+      <div class="reveal">
+        <span class="section-label">O problema</span>
+        <h2 class="prob-title">Visual amador <span class="red">afasta</span> cliente.</h2>
+        <p class="prob-body">Não importa o quão bom é o seu serviço. Se o visual não passa confiança, o cliente vai embora sem nem perguntar o preço.</p>
+      </div>
+      <ul class="prob-list">
+        <li class="prob-item reveal d1">
+          <div class="prob-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+          </div>
+          <div>
+            <div class="prob-item-title">Perfil sem padrão</div>
+            <div class="prob-item-text">Posts misturados, sem identidade. O cliente não consegue entender o que você oferece.</div>
+          </div>
+        </li>
+        <li class="prob-item reveal d2">
+          <div class="prob-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <div class="prob-item-title">Falta de confiança</div>
+            <div class="prob-item-text">Arte feita rápido parece descuido. O cliente pensa: "se o visual é assim, o serviço também é."</div>
+          </div>
+        </li>
+        <li class="prob-item reveal d3">
+          <div class="prob-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="prob-item-title">Clientes indo para o concorrente</div>
+            <div class="prob-item-text">Quem investe em visual profissional aparece mais, passa mais confiança e fecha mais.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="section">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="section-label">O que eu faço</span>
+      <h2 class="services-title">Serviços</h2>
+      <p class="services-sub">Tudo pensado para negócios locais que querem crescer com um visual limpo e profissional.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal d1">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="service-card-name">Logo</div>
+        <div class="service-card-desc">Identidade visual simples e profissional para o seu negócio ter uma cara própria.</div>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="service-card-name">Artes para Instagram</div>
+        <div class="service-card-desc">Posts e stories prontos para publicar, com a cara do seu negócio e focados em atrair clientes.</div>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H7v10c0 1.1.9 2 2 2h6a2 2 0 002-2V10h3.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg>
+        </div>
+        <div class="service-card-name">Camisas personalizadas</div>
+        <div class="service-card-desc">Design para camisas da sua equipe ou para venda. Arquivo pronto para gráfica.</div>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h0M2 9.5h20"/></svg>
+        </div>
+        <div class="service-card-name">Cartão de visita</div>
+        <div class="service-card-desc">Cartão com design limpo e informações organizadas. Arquivo para impressão incluso.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" class="section">
+  <div class="container">
+    <div class="plans-header reveal">
+      <span class="section-label">Preços</span>
+      <h2 class="plans-title">Planos</h2>
+      <p class="plans-sub">Sem surpresa. Escolha o que encaixa no seu momento.</p>
+    </div>
+
+    <div class="tabs-wrap reveal">
+      <button class="tab-btn active" onclick="switchTab('artes')">Artes Digitais</button>
+      <button class="tab-btn" onclick="switchTab('polaroids')">Polaroids Impressos</button>
+    </div>
+
+    <!-- ARTES -->
+    <div class="tab-content active" id="tab-artes">
+      <div class="plan-card reveal">
+        <div class="plan-name">Básico</div>
+        <div class="plan-price"><sup>R$</sup>30</div>
+        <div class="plan-note">por pedido</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-items">
+          <li>1 arte personalizada</li>
+          <li>Para Instagram, Stories ou WhatsApp</li>
+          <li>Arquivo em PNG pronto para postar</li>
+          <li>1 revisão inclusa</li>
+        </ul>
+        <button class="plan-cta plan-cta-outline" onclick="abrirModal('Plano Básico — 1 Arte (R$30)')">Pedir agora</button>
+      </div>
+
+      <div class="plan-card featured reveal d1">
+        <div class="plan-badge">Mais pedido</div>
+        <div class="plan-name">Pack 3</div>
+        <div class="plan-price"><sup>R$</sup>70</div>
+        <div class="plan-note">por pedido</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-items">
+          <li>3 artes personalizadas</li>
+          <li>Para Instagram, Stories ou WhatsApp</li>
+          <li>Arquivos PNG prontos para postar</li>
+          <li>2 revisões inclusas</li>
+          <li>Entrega em até 48h</li>
+        </ul>
+        <button class="plan-cta plan-cta-main" onclick="abrirModal('Pack 3 Artes (R$70)')">Pedir agora</button>
+      </div>
+
+      <div class="plan-card reveal d2">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price"><sup>R$</sup>120</div>
+        <div class="plan-note">por pedido</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-items">
+          <li>5 artes personalizadas</li>
+          <li>Para Instagram, Stories ou WhatsApp</li>
+          <li>Arquivos PNG prontos para postar</li>
+          <li>Revisões à vontade</li>
+          <li>Prioridade na fila</li>
+        </ul>
+        <button class="plan-cta plan-cta-outline" onclick="abrirModal('Plano Premium — 5 Artes (R$120)')">Pedir agora</button>
+      </div>
+    </div>
+
+    <!-- POLAROIDS -->
+    <div class="tab-content" id="tab-polaroids">
+      <div class="plan-card reveal">
+        <div class="physical-tag">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Produto físico — enviado pelos Correios
+        </div>
+        <div class="plan-name">Básico</div>
+        <div class="plan-price"><sup>R$</sup>25</div>
+        <div class="plan-note">+ frete</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-items">
+          <li>3 fotos impressas no estilo Polaroid</li>
+          <li>Papel fotográfico de qualidade</li>
+          <li>Ótimo para decoração</li>
+        </ul>
+        <button class="plan-cta plan-cta-outline" onclick="abrirModal('Polaroid Básico — 3 fotos (R$25 + frete)')">Pedir agora</button>
+      </div>
+
+      <div class="plan-card featured reveal d1">
+        <div class="plan-badge">Mais pedido</div>
+        <div class="physical-tag">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Produto físico — enviado pelos Correios
+        </div>
+        <div class="plan-name">Intermediário</div>
+        <div class="plan-price"><sup>R$</sup>45</div>
+        <div class="plan-note">+ frete</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-items">
+          <li>6 fotos impressas no estilo Polaroid</li>
+          <li>Personalização com nome ou data</li>
+          <li>Embalagem para presente</li>
+        </ul>
+        <button class="plan-cta plan-cta-main" onclick="abrirModal('Polaroid Intermediário — 6 fotos com personalização (R$45 + frete)')">Pedir agora</button>
+      </div>
+
+      <div class="plan-card reveal d2">
+        <div class="physical-tag">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Produto físico — enviado pelos Correios
+        </div>
+        <div class="plan-name">Premium</div>
+        <div class="plan-price"><sup>R$</sup>75</div>
+        <div class="plan-note">+ frete</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-items">
+          <li>10 fotos impressas no estilo Polaroid</li>
+          <li>Personalização completa</li>
+          <li>Ideal para presente ou decoração</li>
+          <li>Embalagem especial inclusa</li>
+        </ul>
+        <button class="plan-cta plan-cta-outline" onclick="abrirModal('Polaroid Premium — 10 fotos para presente/decoração (R$75 + frete)')">Pedir agora</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona" class="section">
+  <div class="container">
+    <div class="steps-header reveal">
+      <span class="section-label">Processo</span>
+      <h2 class="steps-title">Como funciona</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Você chama no WhatsApp</div>
+        <div class="step-body">Manda uma mensagem, me conta o que precisa e tiramos suas dúvidas. Simples assim.</div>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-num">02</div>
+        <div class="step-title">Envia as informações</div>
+        <div class="step-body">Nome do negócio, cores que gosta, referências ou qualquer detalhe que ajude no design.</div>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-num">03</div>
+        <div class="step-title">Criação do material</div>
+        <div class="step-body">Começo a criar. Se precisar de ajuste, é só falar. Trabalho até ficar do jeito que você quer.</div>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-num">04</div>
+        <div class="step-title">Entrega pronta</div>
+        <div class="step-body">Você recebe o arquivo pronto para usar. Para artes digitais, já pode postar na hora.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" class="section">
+  <div class="container">
+    <div class="dep-header reveal">
+      <span class="section-label">Clientes</span>
+      <h2 class="dep-title">O que dizem</h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card reveal">
+        <div class="dep-stars">
+          <div class="dep-star"></div><div class="dep-star"></div><div class="dep-star"></div><div class="dep-star"></div><div class="dep-star"></div>
+        </div>
+        <p class="dep-text">"Tinha vergonha de mostrar o perfil da barbearia. Depois das artes que o Lison fez, passei a compartilhar com todo mundo. Os clientes comentaram que melhorou muito."</p>
+        <div class="dep-author">
+          <div class="dep-avatar">M</div>
+          <div>
+            <div class="dep-name">Marcos Alves</div>
+            <div class="dep-role">Barbeiro</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card reveal d1">
+        <div class="dep-stars">
+          <div class="dep-star"></div><div class="dep-star"></div><div class="dep-star"></div><div class="dep-star"></div><div class="dep-star"></div>
+        </div>
+        <p class="dep-text">"Fiz o pack de 3 artes para a minha confeitaria e já recebi retorno. As clientes chegam falando que viram no Instagram. Valeu cada centavo."</p>
+        <div class="dep-author">
+          <div class="dep-avatar">A</div>
+          <div>
+            <div class="dep-name">Ana Paula</div>
+            <div class="dep-role">Confeiteira</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card reveal d2">
+        <div class="dep-stars">
+          <div class="dep-star"></div><div class="dep-star"></div><div class="dep-star"></div><div class="dep-star"></div><div class="dep-star"></div>
+        </div>
+        <p class="dep-text">"Atendimento rápido e sem enrolação. Expliquei o que queria, ele entendeu na hora. O cartão de visita ficou muito melhor do que eu esperava."</p>
+        <div class="dep-author">
+          <div class="dep-avatar">R</div>
+          <div>
+            <div class="dep-name">Rafael Costa</div>
+            <div class="dep-role">Eletricista autônomo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="container cta-inner">
+    <span class="section-label reveal">Pronto para começar?</span>
+    <h2 class="cta-title reveal">Se seu perfil não parece<br>profissional, você está<br><span class="red">perdendo clientes.</span></h2>
+    <p class="cta-sub reveal">Um visual melhor não precisa ser caro. Precisa ser consistente e passar confiança.</p>
+    <a class="btn-main reveal" href="https://wa.me/559285779385?text=Oi%2C+quero+melhorar+o+perfil+do+meu+neg%C3%B3cio" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Quero melhorar meu perfil
+    </a>
+    <p class="cta-note reveal">Resposta rápida · Sem compromisso · Direto no WhatsApp</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LISON<span style="color:var(--red)">.</span>DESIGN</div>
+  <span class="footer-copy">© 2026 Lison Design — Todos os direitos reservados</span>
+</footer>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/559285779385?text=Oi%2C+quero+saber+mais+sobre+os+servi%C3%A7os" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="fecharModalFora(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+    <span class="modal-eyebrow">Fazer pedido</span>
+    <div class="modal-title">Quase lá!</div>
+    <div class="modal-selected" id="modalSubtitle"></div>
+    <div class="modal-field">
+      <label>Seu nome</label>
+      <input type="text" id="modalNome" placeholder="Ex: João Silva">
+    </div>
+    <div class="modal-field">
+      <label>Detalhes do pedido (opcional)</label>
+      <textarea id="modalDetalhes" placeholder="Ex: Tenho barbearia, cores preta e dourada..."></textarea>
+    </div>
+    <button class="modal-send" onclick="enviarWhatsApp()">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar pedido pelo WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+// Modal
+let modalItem = '';
+function abrirModal(item) {
+  modalItem = item;
+  document.getElementById('modalSubtitle').textContent = item;
+  document.getElementById('modalNome').value = '';
+  document.getElementById('modalDetalhes').value = '';
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function fecharModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function fecharModalFora(e) {
+  if (e.target === document.getElementById('modalOverlay')) fecharModal();
+}
+function enviarWhatsApp() {
+  const nome = document.getElementById('modalNome').value.trim();
+  const det  = document.getElementById('modalDetalhes').value.trim();
+  const inp  = document.getElementById('modalNome');
+  if (!nome) { inp.style.borderColor = 'var(--red)'; inp.focus(); return; }
+  inp.style.borderColor = '';
+  const msg = `Olá! Meu nome é ${nome}.\nQuero: ${modalItem}${det ? '\n\nDetalhes: ' + det : ''}`;
+  window.open('https://wa.me/559285779385?text=' + encodeURIComponent(msg), '_blank');
+  fecharModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModal(); });
+
+// Tabs
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// Nav scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
